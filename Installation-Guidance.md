@@ -25,14 +25,17 @@ Step 11 - In Unity Editor, navigate to Assets\Plugins\Android\, check the folder
 Step 12 - Add the result callback function.
 
 public void MolpayCallback (string transactionResult)<br>
-`{`<br>
-    `Debug.Log("MolpayCallback transactionResult = " + transactionResult);`<br>
-`}`
+```
+{
+    Debug.Log("MolpayCallback transactionResult = " + transactionResult);
+}
+```
 
-Sample transaction result in JSON string:
-=========================================
+## Sample transaction result in JSON string:
 
-`{"status_code":"11","amount":"1.01","chksum":"34a9ec11a5b79f31a15176ffbcac76cd","pInstruction":0,"msgType":"C6","paydate":1459240430,"order_id":"3q3rux7dj","err_desc":"","channel":"Credit","app_code":"439187","txn_ID":"6936766"}`
+```
+{"status_code":"11","amount":"1.01","chksum":"34a9ec11a5b79f31a15176ffbcac76cd","pInstruction":0,"msgType":"C6","paydate":1459240430,"order_id":"3q3rux7dj","err_desc":"","channel":"Credit","app_code":"439187","txn_ID":"6936766"}
+```
 
 Parameter and meaning:
 
@@ -46,10 +49,11 @@ Parameter and meaning:
 
 * Notes: You may ignore other parameters and values not stated above
 
-Sample error result in JSON string:
-=====================================
+## Sample error result in JSON string:
 
-`{"Error":"Communication Error"}`
+```
+{"Error":"Communication Error"}
+```
 
 Parameter and meaning:
 
@@ -58,124 +62,130 @@ Parameter and meaning:
 2) API credentials (username, password, merchant id, verify key).
 3) Razer Merchant Services server offline.
 
-Import namespace
-=====================================
-`using MOLPayXDK;`
+# Import namespace
+```
+using MOLPayXDK;
+```
 
 Instantiate the Molpay object
 =====================================
-`MOLPay molpay = new MOLPay();`
+```
+MOLPay molpay = new MOLPay();
+```
 
 Prepare the Payment detail object
 =====================================
-
+```
 Dictionary<String, object> paymentDetails = new Dictionary<String, object>();
 
-// Optional, REQUIRED when use online Sandbox environment and account credentials.<br>
-`paymentDetails.Add(MOLPay.mp_dev_mode, false);`
+// Optional, REQUIRED when use online Sandbox environment and account credentials.
+paymentDetails.Add(MOLPay.mp_dev_mode, false);
 
-// Mandatory String. Values obtained from MOLPay <br>
-`paymentDetails.Add(MOLPay.mp_username, "");` <br>
-`paymentDetails.Add(MOLPay.mp_password, "");` <br>
-`paymentDetails.Add(MOLPay.mp_merchant_ID, "");` <br>
-`paymentDetails.Add(MOLPay.mp_app_name, "");` <br>
-`paymentDetails.Add(MOLPay.mp_verification_key, "");` <br>
+// Mandatory String. Values obtained from MOLPay
+paymentDetails.Add(MOLPay.mp_username, "");
+paymentDetails.Add(MOLPay.mp_password, "");
+paymentDetails.Add(MOLPay.mp_merchant_ID, "");
+paymentDetails.Add(MOLPay.mp_app_name, "");
+paymentDetails.Add(MOLPay.mp_verification_key, "");
 
-// Mandatory String. Payment values <br>
-`paymentDetails.Add(MOLPay.mp_amount, "");` // Minimum 1.01 <br>
-`paymentDetails.Add(MOLPay.mp_order_ID, "");` <br>
-`paymentDetails.Add(MOLPay.mp_currency, "");` <br>
-`paymentDetails.Add(MOLPay.mp_country, "");` <br>
+// Mandatory String. Payment values
+paymentDetails.Add(MOLPay.mp_amount, ""); // Minimum 1.01
+paymentDetails.Add(MOLPay.mp_order_ID, "");
+paymentDetails.Add(MOLPay.mp_currency, "");
+paymentDetails.Add(MOLPay.mp_country, "");
 
-// Optional, but required payment values. User input will be required when values not passed. <br>
-`paymentDetails.Add(MOLPay.mp_channel, "");` // Use 'multi' for all available channels option. For individual channel seletion, please refer to https://github.com/RazerMS/rms-mobile-xdk-examples/blob/master/channel_list.tsv.  <br>
-`paymentDetails.Add(MOLPay.mp_bill_description, "");` <br>
-`paymentDetails.Add(MOLPay.mp_bill_name, "");` <br>
-`paymentDetails.Add(MOLPay.mp_bill_email, "");` <br>
-`paymentDetails.Add(MOLPay.mp_bill_mobile, "");` <br>
+// Optional, but required payment values. User input will be required when values not passed.
+paymentDetails.Add(MOLPay.mp_channel, "");` // Use 'multi' for all available channels option. For individual channel seletion, please refer to https://github.com/RazerMS/rms-mobile-xdk-examples/blob/master/channel_list.tsv.
+paymentDetails.Add(MOLPay.mp_bill_description, "");
+paymentDetails.Add(MOLPay.mp_bill_name, "");
+paymentDetails.Add(MOLPay.mp_bill_email, "");
+paymentDetails.Add(MOLPay.mp_bill_mobile, "");
 
-// Optional, allow channel selection.  <br>
-`paymentDetails.Add(MOLPay.mp_channel_editing, false);` <br>
+// Optional, allow channel selection.
+paymentDetails.Add(MOLPay.mp_channel_editing, false);
 
-// Optional, allow billing information editing.     <br>
-`paymentDetails.Add(MOLPay.mp_editing_enabled, false);` <br>
+// Optional, allow billing information editing.   
+paymentDetails.Add(MOLPay.mp_editing_enabled, false);
 
-// Optional for Escrow <br>
-`paymentDetails.Add(MOLPay.mp_is_escrow, "");` // Optional for Escrow, put "1" to enable escrow <br>
+// Optional for Escrow 
+paymentDetails.Add(MOLPay.mp_is_escrow, ""); // Optional for Escrow, put "1" to enable escrow
 
-// Optional, for credit card BIN restrictions and campaigns. <br>
-`String[] binlock = new String[] { "", "" };` <br>
-`paymentDetails.Add(MOLPay.mp_bin_lock, binlock);` <br>
+// Optional, for credit card BIN restrictions and campaigns. 
+String[] binlock = new String[] { "", "" };
+paymentDetails.Add(MOLPay.mp_bin_lock, binlock);
 
 // Optional, for mp_bin_lock alert error. <br>
-`paymentDetails.Add(MOLPay.mp_bin_lock_err_msg, "");` <br>
+paymentDetails.Add(MOLPay.mp_bin_lock_err_msg, "");
 
-// WARNING! FOR TRANSACTION QUERY USE ONLY, DO NOT USE THIS ON PAYMENT PROCESS. <br>
-// Optional, provide a valid cash channel transaction id here will display a payment instruction screen. Required if mp_request_type is 'Receipt'. <br>
-`paymentDetails.Add(MOLPay.mp_transaction_id, "");` <br>
-// Optional, use 'Receipt' for Cash channels, and 'Status' for transaction status query. <br>
-`paymentDetails.Add(MOLPay.mp_request_type, "");` <br>
+// WARNING! FOR TRANSACTION QUERY USE ONLY, DO NOT USE THIS ON PAYMENT PROCESS. 
+// Optional, provide a valid cash channel transaction id here will display a payment instruction screen. Required if mp_request_type is 'Receipt'.
+paymentDetails.Add(MOLPay.mp_transaction_id, "");
+// Optional, use 'Receipt' for Cash channels, and 'Status' for transaction status query.
+paymentDetails.Add(MOLPay.mp_request_type, "");
 
-// Optional, use this to customize the UI theme for the payment info screen, the original XDK custom.css file can be obtained at https://github.com/RazerMS/rms-mobile-xdk-examples/blob/master/custom.css. <br>
-#if UNITY_IOS <br>
-    `paymentDetails.Add(MOLPay.mp_custom_css_url, Application.streamingAssetsPath + "/custom.css");` <br>
-#elif UNITY_ANDROID <br>
-    `paymentDetails.Add(MOLPay.mp_custom_css_url, "file:///android_asset/custom.css");` <br>
-#endif <br>
+// Optional, use this to customize the UI theme for the payment info screen, the original XDK custom.css file can be obtained at https://github.com/RazerMS/rms-mobile-xdk-examples/blob/master/custom.css. 
+#if UNITY_IO
+    paymentDetails.Add(MOLPay.mp_custom_css_url, Application.streamingAssetsPath + "/custom.css");
+#elif UNITY_ANDROID 
+    paymentDetails.Add(MOLPay.mp_custom_css_url, "file:///android_asset/custom.css");
+#endif
 
-// Optional, set the token id to nominate a preferred token as the default selection, set "new" to allow new card only. <br>
-`paymentDetails.Add(MOLPay.mp_preferred_token, "");`
+// Optional, set the token id to nominate a preferred token as the default selection, set "new" to allow new card only.
+paymentDetails.Add(MOLPay.mp_preferred_token, "");
 
-// Optional, credit card transaction type, set "AUTH" to authorize the transaction. <br>
-`paymentDetails.Add(MOLPay.mp_tcctype, "");`
+// Optional, credit card transaction type, set "AUTH" to authorize the transaction. 
+paymentDetails.Add(MOLPay.mp_tcctype, "");
 
-// Optional, required valid credit card channel, set true to process this transaction through the recurring api, please refer the MOLPay Recurring API pdf  <br>
-`paymentDetails.Add(MOLPay.mp_is_recurring, false);`
+// Optional, required valid credit card channel, set true to process this transaction through the recurring api, please refer the MOLPay Recurring API pdf  
+paymentDetails.Add(MOLPay.mp_is_recurring, false);
 
-// Optional, show nominated channels. <br>
-`String[] allowedChannels = new String[] { "", "" };` <br>
-`paymentDetails.Add(MOLPay.mp_allowed_channels, allowedChannels);`
+// Optional, show nominated channels. 
+String[] allowedChannels = new String[] { "", "" };
+paymentDetails.Add(MOLPay.mp_allowed_channels, allowedChannels);
 
-// Optional, simulate offline payment, set boolean value to enable.  <br>
-`paymentDetails.Add(MOLPay.mp_sandbox_mode, false);`
+// Optional, simulate offline payment, set boolean value to enable. 
+paymentDetails.Add(MOLPay.mp_sandbox_mode, false);
 
-// Optional, required a valid mp_channel value, this will skip the payment info page and go direct to the payment screen. <br>
-`paymentDetails.Add(MOLPay.mp_express_mode, false);`
+// Optional, required a valid mp_channel value, this will skip the payment info page and go direct to the payment screen.
+paymentDetails.Add(MOLPay.mp_express_mode, false);
 
-// Optional, extended email format validation based on W3C standards. <br>
-`paymentDetails.Add(MOLPay.mp_advanced_email_validation_enabled, false);`
+// Optional, extended email format validation based on W3C standards. 
+paymentDetails.Add(MOLPay.mp_advanced_email_validation_enabled, false);
 
-// Optional, extended phone format validation based on Google i18n standards. <br>
-`paymentDetails.Add(MOLPay.mp_advanced_phone_validation_enabled, false);`
+// Optional, extended phone format validation based on Google i18n standards.
+paymentDetails.Add(MOLPay.mp_advanced_phone_validation_enabled, false);
 
-// Optional, explicitly force disable user input. <br>
-`paymentDetails.Add(MOLPay.mp_bill_name_edit_disabled, true);` <br>
-`paymentDetails.Add(MOLPay.mp_bill_email_edit_disabled, true);` <br>
-`paymentDetails.Add(MOLPay.mp_bill_mobile_edit_disabled, true);` <br>
-`paymentDetails.Add(MOLPay.mp_bill_description_edit_disabled, true);`
+// Optional, explicitly force disable user input.
+paymentDetails.Add(MOLPay.mp_bill_name_edit_disabled, true);
+paymentDetails.Add(MOLPay.mp_bill_email_edit_disabled, true);
+paymentDetails.Add(MOLPay.mp_bill_mobile_edit_disabled, true);
+paymentDetails.Add(MOLPay.mp_bill_description_edit_disabled, true);
 
-// Optional, EN, MS, VI, TH, FIL, MY, KM, ID, ZH. <br>
-`paymentDetails.Add(MOLPay.mp_language, "EN");`
+// Optional, EN, MS, VI, TH, FIL, MY, KM, ID, ZH.
+paymentDetails.Add(MOLPay.mp_language, "EN");
 
-// Optional, Cash channel payment request expiration duration in hour. <br>
-`//paymentDetails.Add(MOLPay.mp_cash_waittime, "48");`
+// Optional, Cash channel payment request expiration duration in hour.
+//paymentDetails.Add(MOLPay.mp_cash_waittime, "48");
 
-// Optional, allow non-3ds on some credit card channels. <br>
-`//paymentDetails.Add(MOLPay.mp_non_3DS, false);`
+// Optional, allow non-3ds on some credit card channels.
+//paymentDetails.Add(MOLPay.mp_non_3DS, false);
 
-// Optional, disable card list option. <br>
-`paymentDetails.Add(MOLPay.mp_card_list_disabled, false);`
+// Optional, disable card list option. 
+paymentDetails.Add(MOLPay.mp_card_list_disabled, false);
 
-// Optional for channels restriction, this option has less priority than mp_allowed_channels. <br>
-`String disabledChannels[] = {"credit"};` <br>
-`paymentDetails.Add(MOLPay.mp_disabled_channels, disabledChannels);`
+// Optional for channels restriction, this option has less priority than mp_allowed_channels. 
+String disabledChannels[] = {"credit"};
+paymentDetails.Add(MOLPay.mp_disabled_channels, disabledChannels);
+```
 
 # Start the payment module UI
-`molpay.StartMolpay(paymentDetails, MolpayCallback);`
-
+```
+molpay.StartMolpay(paymentDetails, MolpayCallback);
+```
 # Close the payment module UI
-`molpay.CloseMolpay();`
-
+```
+molpay.CloseMolpay();
+```
 * Notes: The close event will also return a final result.
 
 # Cash channel payment process (How does it work?)
@@ -194,5 +204,6 @@ This is how the cash channels work on XDK:
 All XDK come with a built-in checksum validator to validate all incoming checksums and return the validation result through the "mp_secured_verified" parameter. However, this mechanism will fail and always return false if merchants are implementing the private secret key (which the latter is highly recommended and prefereable.) If you would choose to implement the private secret key, you may ignore the "mp_secured_verified" and send the checksum back to your server for validation. 
 
 # Private Secret Key checksum validation formula
-`chksum = MD5(mp_merchant_ID + results.msgType + results.txn_ID + results.amount + results.status_code + merchant_private_secret_key)`
-
+```
+chksum = MD5(mp_merchant_ID + results.msgType + results.txn_ID + results.amount + results.status_code + merchant_private_secret_key)
+```
